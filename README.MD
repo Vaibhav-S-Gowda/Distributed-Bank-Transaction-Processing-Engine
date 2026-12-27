@@ -5,15 +5,7 @@
 <br />
 <br />
 
-![Node.js](https://img.shields.io/badge/Node.js-Runtime-0f172a?style=flat-square&logo=nodedotjs&logoColor=38bdf8)
-![Express](https://img.shields.io/badge/Express-5.2-0f172a?style=flat-square&logo=express&logoColor=e2e8f0)
-![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose_9-0f172a?style=flat-square&logo=mongodb&logoColor=38bdf8)
-![JWT](https://img.shields.io/badge/Auth-JWT_%2B_Blacklist-0f172a?style=flat-square&logo=jsonwebtokens&logoColor=818cf8)
-![Nodemailer](https://img.shields.io/badge/Email-OAuth2_Gmail-0f172a?style=flat-square&logo=gmail&logoColor=e2e8f0)
-
 </div>
-
-<br />
 
 **Backend Ledger** is a distributed bank transaction processing engine built with **Node.js**, **Express**, and **MongoDB**. It models core banking guarantees: atomic transfers via MongoDB sessions, idempotency keys against duplicate charges, and an immutable double-entry ledger.
 
@@ -49,35 +41,6 @@ flowchart LR
 
 ---
 
-## Project Structure
-
-```text
-.
-├── assets/
-│   └── banner.svg
-├── src/
-│   ├── config/
-│   │   └── db.js
-│   ├── controllers/
-│   │   ├── auth.controller.js
-│   │   └── transaction.controller.js
-│   ├── models/
-│   │   ├── account.model.js
-│   │   ├── blackList.model.js
-│   │   ├── ledger.model.js
-│   │   ├── transaction.model.js
-│   │   └── user.model.js
-│   ├── routes/
-│   │   └── auth.route.js
-│   ├── services/
-│   │   └── email.service.js
-│   └── app.js
-├── index.js
-└── server.js
-```
-
----
-
 ## Quick Start
 
 **1. Install dependencies**
@@ -105,22 +68,3 @@ REFRESH_TOKEN=your_google_oauth_refresh_token
 npm run dev     # Development (nodemon)
 npm start       # Production
 ```
-
----
-
-## Endpoints
-
-| Method | Path | Status |
-| :--- | :--- | :--- |
-| `POST` | `/api/auth/register` | Mounted in `auth.route.js` |
-| `POST` | `/api/auth/login` | Controller ready (`auth.controller.js`) |
-| `POST` | `/api/auth/logout` | Controller ready (`auth.controller.js`) |
-| `POST` | Transfer & Initial Funds | Controllers ready (`transaction.controller.js`) |
-
----
-
-<div align="center">
-
-<sub>Built by Vaibhav S Gowda | Node.js, Express, MongoDB</sub>
-
-</div>

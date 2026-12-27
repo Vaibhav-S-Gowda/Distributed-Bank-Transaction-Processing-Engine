@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120" />
+      <stop offset="50%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#090d16" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="1" />
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#cbd5e1" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.8" />
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <clipPath id="cardClip">
+      <rect width="1200" height="260" rx="12" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Background -->
+    <rect width="1200" height="260" fill="url(#bg)" />
+    <rect width="1200" height="260" fill="url(#grid)" opacity="0.55" />
+
+    <!-- Subtle radial ambience -->
+    <circle cx="980" cy="130" r="220" fill="#0ea5e9" opacity="0.06" />
+    <circle cx="220" cy="130" r="180" fill="#6366f1" opacity="0.05" />
+
+    <!-- Animated ledger flow paths (right side) -->
+    <g fill="none" stroke="#334155" stroke-width="1.5">
+      <path d="M 790 80 L 890 80 L 940 130 L 1040 130 L 1110 80" />
+      <path d="M 790 130 L 1110 130" />
+      <path d="M 790 180 L 890 180 L 940 130 L 1040 130 L 1110 180" />
+    </g>
+
+    <!-- Animated packets flowing along ledger paths -->
+    <circle r="3.5" fill="#38bdf8" filter="url(#glow)">
+      <animateMotion dur="3.4s" repeatCount="indefinite" path="M 790 80 L 890 80 L 940 130 L 1040 130 L 1110 80" />
+    </circle>
+    <circle r="3.5" fill="#818cf8" filter="url(#glow)">
+      <animateMotion dur="2.8s" begin="0.8s" repeatCount="indefinite" path="M 790 130 L 1110 130" />
+    </circle>
+    <circle r="3.5" fill="#38bdf8" filter="url(#glow)">
+      <animateMotion dur="3.6s" begin="1.5s" repeatCount="indefinite" path="M 790 180 L 890 180 L 940 130 L 1040 130 L 1110 180" />
+    </circle>
+
+    <!-- Ledger nodes -->
+    <g>
+      <circle cx="790" cy="80" r="5" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+      <circle cx="790" cy="130" r="5" fill="#0f172a" stroke="#818cf8" stroke-width="2" />
+      <circle cx="790" cy="180" r="5" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+      <circle cx="940" cy="130" r="7" fill="#0f172a" stroke="#e2e8f0" stroke-width="2">
+        <animate attributeName="r" values="6;8;6" dur="2.4s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="1040" cy="130" r="6" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+      <circle cx="1110" cy="80" r="5" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+      <circle cx="1110" cy="130" r="5" fill="#0f172a" stroke="#818cf8" stroke-width="2" />
+      <circle cx="1110" cy="180" r="5" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+    </g>
+
+    <!-- Left vertical accent bar -->
+    <rect x="64" y="68" width="4" height="124" rx="2" fill="#38bdf8" />
+
+    <!-- Eyebrow label -->
+    <text x="88" y="88" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" letter-spacing="3.5" fill="#38bdf8">
+      DISTRIBUTED BANKING API
+    </text>
+
+    <!-- Main title -->
+    <text x="88" y="142" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="52" font-weight="700" letter-spacing="1.5" fill="url(#titleGrad)">
+      BACKEND LEDGER
+    </text>
+
+    <!-- Subtitle -->
+    <text x="88" y="178" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="17" letter-spacing="0.4" fill="#94a3b8">
+      Atomic transactions. Immutable double-entry ledger. Idempotent execution.
+    </text>
+
+    <!-- Animated bottom scan line -->
+    <rect x="-400" y="256" width="400" height="4" fill="url(#accent)">
+      <animate attributeName="x" from="-400" to="1200" dur="4s" repeatCount="indefinite" />
+    </rect>
+
+    <!-- Border -->
+    <rect x="0.5" y="0.5" width="1199" height="259" rx="11.5" fill="none" stroke="#1e293b" stroke-width="1" />
+  </g>
+</svg>

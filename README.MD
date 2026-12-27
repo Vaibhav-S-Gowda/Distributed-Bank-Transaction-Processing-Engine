@@ -13,21 +13,11 @@
 
 ## System Architecture
 
-<div align="center">
-
-<img src="./assets/system-architecture.svg" alt="Backend Ledger System Architecture" width="100%" />
-
-</div>
-
----
-
-## Core Architecture
-
 Every account balance is **derived from the ledger** via MongoDB aggregation rather than stored as a mutable number. Ledger entries are protected by Mongoose pre-hooks that reject updates and deletions.
 
 <div align="center">
 
-<img src="./assets/architecture.svg" alt="Core Architecture Zig-Zag Transaction Flow" width="100%" />
+<img src="./assets/system-architecture.svg" alt="Backend Ledger System Architecture" width="100%" />
 
 </div>
 

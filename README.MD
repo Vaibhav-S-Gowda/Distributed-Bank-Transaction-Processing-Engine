@@ -15,17 +15,11 @@
 
 Every account balance is **derived from the ledger** via MongoDB aggregation rather than stored as a mutable number. Ledger entries are protected by Mongoose pre-hooks that reject updates and deletions.
 
-```mermaid
-flowchart LR
-    A["Request"] --> B["Validate Accounts & Status"]
-    B --> C["Check Idempotency Key"]
-    C --> D["Derive Balance via Ledger"]
-    D --> E["Start MongoDB Session"]
-    E --> F["Create Transaction (PENDING)"]
-    F --> G["Write DEBIT & CREDIT Entries"]
-    G --> H["Mark COMPLETED & Commit"]
-    H --> I["Send Email Notification"]
-```
+<div align="center">
+
+<img src="./assets/architecture.svg" alt="Core Architecture Zig-Zag Transaction Flow" width="100%" />
+
+</div>
 
 ---
 

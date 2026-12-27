@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 470" width="100%" height="100%">
+  <defs>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120" />
+      <stop offset="50%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#090d16" />
+    </linearGradient>
+    <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#818cf8" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+    <pattern id="archGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1e293b" stroke-width="0.7" />
+    </pattern>
+    <filter id="dotGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <clipPath id="archClip">
+      <rect width="1100" height="470" rx="12" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#archClip)">
+    <!-- Background -->
+    <rect width="1100" height="470" fill="url(#archBg)" />
+    <rect width="1100" height="470" fill="url(#archGrid)" opacity="0.45" />
+
+    <!-- Snake connector path behind cards -->
+    <path
+      id="snakePath"
+      d="M 200 100 L 550 100 L 900 100 L 900 235 L 550 235 L 200 235 L 200 370 L 550 370 L 900 370"
+      fill="none"
+      stroke="url(#lineGrad)"
+      stroke-width="2.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      opacity="0.55"
+    />
+
+    <!-- Directional arrowheads between cards -->
+    <g fill="#38bdf8">
+      <!-- 01 -> 02 -->
+      <polygon points="392,100 381,94 381,106" />
+      <!-- 02 -> 03 -->
+      <polygon points="742,100 731,94 731,106" />
+      <!-- 03 -> 04 (down) -->
+      <polygon points="900,175 894,164 906,164" fill="#818cf8" />
+      <!-- 04 -> 05 (left) -->
+      <polygon points="708,235 719,229 719,241" fill="#818cf8" />
+      <!-- 05 -> 06 (left) -->
+      <polygon points="358,235 369,229 369,241" fill="#818cf8" />
+      <!-- 06 -> 07 (down) -->
+      <polygon points="200,310 194,299 206,299" fill="#38bdf8" />
+      <!-- 07 -> 08 (right) -->
+      <polygon points="392,370 381,364 381,376" />
+      <!-- 08 -> 09 (right) -->
+      <polygon points="742,370 731,364 731,376" />
+    </g>
+
+    <!-- Animated glowing packet traveling along snake path -->
+    <circle r="5" fill="#38bdf8" filter="url(#dotGlow)">
+      <animateMotion dur="7s" repeatCount="indefinite" path="M 200 100 L 550 100 L 900 100 L 900 235 L 550 235 L 200 235 L 200 370 L 550 370 L 900 370" />
+    </circle>
+
+    <!-- ROW 1: LEFT -> RIGHT -->
+    <!-- Card 01 -->
+    <g transform="translate(60,57)">
+      <rect width="280" height="86" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.4" />
+      <rect x="0" y="0" width="4" height="86" rx="2" fill="#38bdf8" />
+      <text x="22" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="2" fill="#38bdf8">STEP 01</text>
+      <text x="22" y="53" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" font-weight="700" fill="#f8fafc">REQUEST</text>
+      <text x="22" y="72" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12.5" fill="#94a3b8">Incoming transfer payload</text>
+    </g>
+
+    <!-- Card 02 -->
+    <g transform="translate(410,57)">
+      <rect width="280" height="86" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.4" />
+      <rect x="0" y="0" width="4" height="86" rx="2" fill="#38bdf8" />
+      <text x="22" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="2" fill="#38bdf8">STEP 02</text>
+      <text x="22" y="53" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" font-weight="700" fill="#f8fafc">VALIDATE ACCOUNTS</text>
+      <text x="22" y="72" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12.5" fill="#94a3b8">Verify accounts &amp; ACTIVE status</text>
+    </g>
+
+    <!-- Card 03 -->
+    <g transform="translate(760,57)">
+      <rect width="280" height="86" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.4" />
+      <rect x="0" y="0" width="4" height="86" rx="2" fill="#38bdf8" />
+      <text x="22" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="2" fill="#38bdf8">STEP 03</text>
+      <text x="22" y="53" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" font-weight="700" fill="#f8fafc">IDEMPOTENCY CHECK</text>
+      <text x="22" y="72" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12.5" fill="#94a3b8">Prevent duplicate execution</text>
+    </g>
+
+    <!-- ROW 2: RIGHT -> LEFT -->
+    <!-- Card 04 (right) -->
+    <g transform="translate(760,192)">
+      <rect width="280" height="86" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.4" />
+      <rect x="0" y="0" width="4" height="86" rx="2" fill="#818cf8" />
+      <text x="22" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="2" fill="#818cf8">STEP 04</text>
+      <text x="22" y="53" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" font-weight="700" fill="#f8fafc">DERIVE BALANCE</text>
+      <text x="22" y="72" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12.5" fill="#94a3b8">Aggregate credits minus debits</text>
+    </g>
+
+    <!-- Card 05 (center) -->
+    <g transform="translate(410,192)">
+      <rect width="280" height="86" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.4" />
+      <rect x="0" y="0" width="4" height="86" rx="2" fill="#818cf8" />
+      <text x="22" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="2" fill="#818cf8">STEP 05</text>
+      <text x="22" y="53" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" font-weight="700" fill="#f8fafc">START DB SESSION</text>
+      <text x="22" y="72" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12.5" fill="#94a3b8">Begin atomic MongoDB session</text>
+    </g>
+
+    <!-- Card 06 (left) -->
+    <g transform="translate(60,192)">
+      <rect width="280" height="86" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.4" />
+      <rect x="0" y="0" width="4" height="86" rx="2" fill="#818cf8" />
+      <text x="22" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="2" fill="#818cf8">STEP 06</text>
+      <text x="22" y="53" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" font-weight="700" fill="#f8fafc">CREATE TRANSACTION</text>
+      <text x="22" y="72" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12.5" fill="#94a3b8">Insert record as PENDING</text>
+    </g>
+
+    <!-- ROW 3: LEFT -> RIGHT -->
+    <!-- Card 07 -->
+    <g transform="translate(60,327)">
+      <rect width="280" height="86" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.4" />
+      <rect x="0" y="0" width="4" height="86" rx="2" fill="#38bdf8" />
+      <text x="22" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="2" fill="#38bdf8">STEP 07</text>
+      <text x="22" y="53" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" font-weight="700" fill="#f8fafc">LEDGER ENTRIES</text>
+      <text x="22" y="72" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12.5" fill="#94a3b8">Write immutable DEBIT &amp; CREDIT</text>
+    </g>
+
+    <!-- Card 08 -->
+    <g transform="translate(410,327)">
+      <rect width="280" height="86" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.4" />
+      <rect x="0" y="0" width="4" height="86" rx="2" fill="#38bdf8" />
+      <text x="22" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="2" fill="#38bdf8">STEP 08</text>
+      <text x="22" y="53" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" font-weight="700" fill="#f8fafc">COMMIT TRANSACTION</text>
+      <text x="22" y="72" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12.5" fill="#94a3b8">Mark COMPLETED &amp; commit</text>
+    </g>
+
+    <!-- Card 09 -->
+    <g transform="translate(760,327)">
+      <rect width="280" height="86" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.4" />
+      <rect x="0" y="0" width="4" height="86" rx="2" fill="#38bdf8" />
+      <text x="22" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="2" fill="#38bdf8">STEP 09</text>
+      <text x="22" y="53" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" font-weight="700" fill="#f8fafc">NOTIFY USER</text>
+      <text x="22" y="72" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12.5" fill="#94a3b8">Send OAuth2 email confirmation</text>
+    </g>
+
+    <!-- Border -->
+    <rect x="0.5" y="0.5" width="1099" height="469" rx="11.5" fill="none" stroke="#1e293b" stroke-width="1" />
+  </g>
+</svg>

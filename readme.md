@@ -1,4 +1,4 @@
-# Backend Ledger — Bank Transaction System
+# Backend Ledger - Bank Transaction System
 
 A real-world backend banking and ledger system built with **Node.js**, **Express.js**, and **MongoDB**. Designed to simulate how modern banking APIs handle user authentication, account management, credit/debit transactions, and immutable ledger entries with strong data consistency.
 
